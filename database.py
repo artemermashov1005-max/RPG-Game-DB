@@ -2,8 +2,9 @@ import sqlite3
 from datetime import datetime
 
 class DatabaseManager:
-    # Паттерн подключения и создания таблиц взят из:
+
     # https://github.com/cgatama/Databases-and-SQL-for-Data-Science-with-Python/blob/main/Week4_Insert_Update_SQLite.ipynb
+
     def __init__(self, db_path="game.db"):
         self.db_path = db_path
         self.init_tables()
@@ -48,8 +49,8 @@ class DatabaseManager:
         conn.commit()
         conn.close()
 
-    # Паттерн вставки и выборки пользователя по логину и паролю взят из:
     # https://gist.github.com/PolBaladas/07bfcdefb5c1c57cdeb5
+
     def login_or_register(self, username, password):
         con = self._get_connection()
         cur = con.cursor()
@@ -91,8 +92,8 @@ class DatabaseManager:
         con.commit()
         con.close()
 
-    # Паттерн извлечения записей (fetchone / fetchall) и закрытия соединения взят из:
     # https://gist.github.com/thomasthaddeus/c2f0ce5d62910f6bc8c875bd7a17b678
+
     def get_player_data(self, player_id):
         con = self._get_connection()
         cur = con.cursor()
@@ -142,9 +143,9 @@ class DatabaseManager:
         con.close()
         return rows
 
-    # Паттерн дебета/кредита с проверкой баланса и откатом транзакции при сбое взят из:
     # https://github.com/resonatehq-examples/example-money-transfer-py
     # https://github.com/agiledragon/transfer-money-python/blob/master/domain/model/local_account/local_money_dest.py
+
     def transfer_gold(self, sender_id, target_username, amount):
         con = self._get_connection()
         cur = con.cursor()
@@ -164,15 +165,12 @@ class DatabaseManager:
                 con.close()
                 return False, "Нельзя отправить золото самому себе!"
 
-            # Шаг 1: Debit (списание со счёта отправителя)
             cur.execute("UPDATE players SET gold = gold - ? WHERE id = ?", (amount, sender_id))
-            # Шаг 2: Credit (зачисление на счёт получателя)
             cur.execute("UPDATE players SET gold = gold + ? WHERE id = ?", (amount, target_id))
             con.commit()
             con.close()
             return True, f"Передано {amount} золота игроку {target_username}!"
         except sqlite3.Error as err:
-            # Компенсация (откат) при сбое транзакции
             con.rollback()
             con.close()
             return False, f"Ошибка транзакции: {err}"

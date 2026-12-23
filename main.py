@@ -3,8 +3,6 @@ from tkinter import messagebox, simpledialog
 import random
 from database import DatabaseManager
 
-# Модель игрока адаптирована из:
-# https://github.com
 class Player:
     def __init__(self, player_id=None, username="", hp=100, gold=50, xp=0, location="Деревня новичков", inventory=None):
         self.player_id = player_id
@@ -18,12 +16,7 @@ class Player:
     def is_alive(self):
         return self.hp > 10
 
-# Главный контроллер GUI взят по архитектуре из:
-# https://github.com
-# https://github.com
 class RPGGameApp:
-    # Константы мира и лута по структуре из:
-    # https://github.com
     LOCATIONS = ["Деревня новичков", "Тёмный лес", "Заброшенные руины", "Логово дракона"]
     LOOT_ITEMS = ["Зелье лечения", "Стальной щит", "Древний амулет", "Кольцо удачи", "Серебряный кинжал"]
 
@@ -43,8 +36,6 @@ class RPGGameApp:
         for widget in self.root.winfo_children():
             widget.destroy()
 
-    # Экран входа и регистрации адаптирован из:
-    # https://github.com
     def show_login_screen(self):
         self.clear_window()
         frame = tk.Frame(self.root, pady=60)
@@ -110,9 +101,6 @@ class RPGGameApp:
 
 
 
-    # Компоновка игрового окна (верхняя панель, журнал, инвентарь, кнопки действий) взята из:
-    # https://github.com
-    # https://github.com
     def show_game_screen(self):
         self.clear_window()
 
@@ -168,17 +156,12 @@ class RPGGameApp:
         for item in self.player.inventory:
             self.inv_listbox.insert(tk.END, f"• {item}")
 
-    # Паттерн безопасной записи в read-only текстовый виджет с автопрокруткой взят из:
-    # https://github.com
     def add_log(self, message):
         self.log_text.config(state="normal")
         self.log_text.insert(tk.END, message + "\n\n")
         self.log_text.see(tk.END)
         self.log_text.config(state="disabled")
 
-    # Логика перемещения по локациям, случайных боёв, лута и лечения адаптирована из:
-    # https://github.com
-    # https://github.com
     def change_location(self):
         current_idx = self.LOCATIONS.index(self.player.location) if self.player.location in self.LOCATIONS else 0
         self.player.location = self.LOCATIONS[(current_idx + 1) % len(self.LOCATIONS)]
@@ -245,9 +228,6 @@ class RPGGameApp:
             text += f"• {name} (вошёл в {time_in})\n"
         messagebox.showinfo("Игроки онлайн", text)
 
-    # Диалоговый ввод получателя и суммы перевода адаптирован из:
-    # https://github.com
-    # https://github.com
     def send_gold(self):
         target = simpledialog.askstring("Передача золота", "Введите имя (логин) игрока, которому хотите отправить золото:")
         if not target:
